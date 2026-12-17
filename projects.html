@@ -17,7 +17,7 @@
             <div class="project-card">
                 <div>
                     <small>Research Project</small>
-                    <h3>Amazon River Basin: Quantifying burial ages and erosion rates</h3>
+                    <h3>Amazon River Basin: Quantifying burial ages and erosion rates of watersheds</h3>
                     <p>Modeled Be-10 and Al-26 production and decay to infer landscape exposure histories.</p>
                     <div class="metrics">
                         <span>Python</span><span>Monte Carlo</span><span>Field Data</span>
@@ -30,23 +30,40 @@
 
             <div class="project-card">
                 <div>
-                    <small>Research Project</small>
-                    <h3>Amazon River Basin: Lithology and River Captures</h3>
-                    <p>Physical and numerical experiments exploring shortening and drainage reorganization.</p>
+                    <small>Course project</small>
+                    <h3>Using ML to detect water sample outliers</h3>
+                    <p>Project developed as part of a Machine Learning class</p>
                     <div class="metrics">
-                        <span>Python</span><span>Landlab</span><span>Lithology</span>
+                        <span>Python</span><span>Pandas</span><span>scikit-learn</span>
                     </div>
                 </div>
                 <div class="project-image">
-                    <img src="assets/dem_animation.gif" alt="DEM Animation" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius);">
+                    <img src="assets/ml_project.png" alt="Machine learning water sample outlier detection" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius);">
                 </div>
             </div>
 
             <div class="project-card">
                 <div>
-                    <small>Modeling Tool</small>
+                    <small>Course project</small>
+                    <h3>Spatial data on demographics</h3>
+                    <p>
+                        Project developed as part of a Geo Data Analysis class — Awarded the 2024 NYC Map Society Best Interactive Map.
+                        <a href="https://www.hunter.cuny.edu/artsci/geography/honors-and-awards/alice-hudson-map-award/best-interactive-map-awardees/" target="_blank" rel="noopener noreferrer">View Awardees</a>
+                    </p>
+                    <div class="metrics">
+                        <span>ArcGIS Online</span><span>ArcGIS</span><span>GIS</span>
+                    </div>
+                </div>
+                <div class="project-image">
+                    <img src="assets/map_award.png" alt="Spatial data on demographics" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius);">
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <small>Course project - Modeling Tool</small>
                     <h3>Landscape evolution Sandbox Simulation</h3>
-                    <p>Physical and numerical experiments exploring shortening and drainage reorganization.</p>
+                    <p>Physical and numerical experiments exploring shortening and drainage reorganization. Part of Interactive and Pedagogy certificate</p>
                     <div class="metrics">
                         <span>Arduino</span><span>Stepper motor</span><span>Tectonics</span>
                     </div>
@@ -64,7 +81,11 @@
         </div>
     </section>
 
-    <div id="modal-placeholder"></div>
+    <div id="contact-placeholder"></div>
+
+    <footer style="color: black; padding: 20px; text-align: center;">
+        © 2026 Pedro Oliveira
+    </footer>
 
     <script>
         async function loadComponent(id, url) {
@@ -79,27 +100,13 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
-            // Use absolute paths (starting with /) so it works from any page
-            await loadComponent('nav-placeholder', '/navbar.html');
-            await loadComponent('modal-placeholder', '/contact-modal.html');
+            await Promise.all([
+                loadComponent('nav-placeholder', '/navbar.html'),
+                loadComponent('contact-placeholder', '/contact-modal.html')
+            ]);
         });
 
-        // Global click handler for injected content
         document.addEventListener("click", function (e) {
-            const modal = document.getElementById("contactModal");
-
-            // Open Modal
-            if (e.target.closest("#navContact")) {
-                e.preventDefault();
-                if (modal) modal.style.display = "flex";
-            }
-
-            // Close Modal (X button or clicking outside)
-            if (e.target.classList.contains("close-btn") || e.target === modal) {
-                if (modal) modal.style.display = "none";
-            }
-
-            // Mobile Menu Toggle
             if (e.target.closest(".menu-toggle")) {
                 const navLinks = document.querySelector(".nav-links");
                 if (navLinks) navLinks.classList.toggle("active");
