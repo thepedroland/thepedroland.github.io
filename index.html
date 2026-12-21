@@ -1,60 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pedro Oliveira (@thepedroland) | Landscapes and Data</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Navigation -->
     <header id="nav-placeholder" class="navbar"></header>
 
-    <div id="main-content">
+    <main id="main-content">
         <img src="images/header.png" alt="Amazon River" class="header-image">
 
+        <!-- Hero -->
         <section class="hero" id="home">
-            <div>
-                <h1>Geo Datascientist</h1>
-                <p>I work with numerical models applied to geomorphology and cosmogenic nuclide analysis.</p>
+            <div class="hero-text">
+                <h2>GeoScience Researcher | Spatial Data Science</h2>
+
+                <p>I'm a GeoScience researcher from the City University of New York, currently visiting the
+                    University of Edinburgh. I use computational models built in Python and MATLAB, together with
+                    cosmogenic nuclide analysis, to study how landscapes evolve.</p>
+                <p>I'm drawn to innovative, underexplored questions and to explaining them clearly.</p>
+                <br>
+                <a href="#projects" class="button">Explore my research |</a>
+                <a href="#about" class="button secondary">About me |</a>
+                <a href="https://www.linkedin.com/in/pedro-oliveira-4844a7201/" target="_blank"
+                   rel="noopener noreferrer" class="button secondary">Connect on LinkedIn</a>
             </div>
+
             <div class="hero-image">
-                <img src="images/hero_pic.jpg" alt="Hero" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                <img src="images/hero_pic.jpg" alt="Pedro Oliveira">
             </div>
         </section>
-    </div>
+    </main>
 
+    <!-- Contact modal -->
     <div id="contact-placeholder"></div>
 
-    <footer style="color: black; padding: 20px; text-align: center;">
+    <footer class="site-footer">
         © 2026 Pedro Oliveira
     </footer>
 
     <script>
-        // COMPONENT LOADER
+        // Load shared components
         async function loadComponent(id, url) {
             try {
                 const response = await fetch(url);
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const data = await response.text();
-                document.getElementById(id).innerHTML = data;
+                document.getElementById(id).innerHTML = await response.text();
             } catch (e) {
                 console.error("Load error for", url, e);
             }
         }
 
-        // INITIALIZE
-        window.addEventListener('DOMContentLoaded', async () => {
-            await Promise.all([
-                loadComponent('nav-placeholder', '/navbar.html'),
-                loadComponent('contact-placeholder', '/contact-modal.html')
-            ]);
-        });
+        loadComponent("nav-placeholder", "/navbar.html");
+        loadComponent("contact-placeholder", "/contact-modal.html");
 
-        // NAV LOGIC
-        document.addEventListener("click", function (e) {
+        // Mobile menu toggle
+        document.addEventListener("click", (e) => {
             if (e.target.closest(".menu-toggle")) {
-                document.querySelector(".nav-links").classList.toggle("active");
+                document.querySelector(".nav-links")?.classList.toggle("active");
             }
         });
     </script>
